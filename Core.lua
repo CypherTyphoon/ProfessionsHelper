@@ -13,6 +13,7 @@ ProfessionsHelper.modules = ProfessionsHelper.modules or {}
 local defaults = {
     profile = {
         locked = false,
+        showWelcome = true,
         learnedProfessions = {},
         professionSkillFilterCategories = { [1] = false, [2] = false, [3] = false, [4] = false },
         fontSize = 10,
@@ -74,9 +75,10 @@ local defaults = {
 function ProfessionsHelper:OnInitialize()
     self.db = LibStub("AceDB-3.0"):New("ProfessionsHelperDB_Char", defaults, "Default")
 
-    -- Slash-Befehle (nur einmal pro Kommando!)
+    -- Offizieller Einstiegspunkt: alle Nutzerbefehle laufen über /ph <Befehl>.
     self:RegisterChatCommand("ph", "ChatCommand")
-    self:RegisterChatCommand("phmenu", "OpenMenu")
+    -- Dev-Tool: /phlanguage de|en
+    self:RegisterChatCommand("phlanguage", "LanguageCommand")
 
     -- Menü initialisieren
     if type(self.SetupOptions) == "function" then
@@ -93,6 +95,40 @@ function ProfessionsHelper:OnInitialize()
     end
 end
 
+function ProfessionsHelper:LanguageCommand(input)
+    input = (input or ""):trim():lower()
+    local localization = self.Localization
+    if not localization then
+        self:Print("Localization system is not available.")
+        return
+    end
+
+    if input == "" then
+        local current = localization:GetLanguage()
+        self:Print(string.format(self.L("LANGUAGE_CURRENT"), current))
+        self:Print(self.L("LANGUAGE_HELP"))
+        return
+    end
+
+    if not localization:SetLanguage(input) then
+        self:Print(self.L("LANGUAGE_INVALID"))
+        return
+    end
+
+    -- Rebuild the AceConfig tree so every Settings.lua label uses the new language.
+    if type(self.SetupOptions) == "function" then
+        self:SetupOptions()
+    end
+    LibStub("AceConfigRegistry-3.0"):NotifyChange(ADDON_NAME)
+
+    local welcome = self:GetModule("Welcome")
+    if welcome and welcome.RefreshLanguage then
+        welcome:RefreshLanguage()
+    end
+
+    self:Print(self.L(input == "de" and "LANGUAGE_SET" or "LANGUAGE_SET_EN"))
+end
+
 function ProfessionsHelper:OpenMenu()
     if self.optionsFrame then
         if Settings and Settings.OpenToCategory then
@@ -104,30 +140,50 @@ function ProfessionsHelper:OpenMenu()
 end
 
 function ProfessionsHelper:ChatCommand(input)
-    input = input:trim():lower()
+    input = (input or ""):trim():lower()
 
-    if input == "lock" or input == "unlock" then
-        -- Gezieltes Setzen statt bloßem Toggle erhöht die Nutzerfreundlichkeit
+    if input == "" or input == "menu" or input == "config" then
+        self:OpenMenu()
+
+    elseif input == "lock" or input == "unlock" then
         local newState = (input == "lock")
         self.db.profile.locked = newState
-        
         local status = newState and "|cff00ff00fixiert (locked)|r" or "|cffff0000gelöst (unlocked)|r"
         self:Print("Alle Frames sind nun " .. status)
-        
-        -- 1. Visuals updaten (damit die grünen Flächen verschwinden/erscheinen)
         self:GetModule("Visuals"):Init()
-        
-        -- 2. Ace-Optionen zwingen, die Checkbox zu aktualisieren
         LibStub("AceConfigRegistry-3.0"):NotifyChange(ADDON_NAME)
 
-    elseif input == "config" or input == "" then
-        -- Wenn nur /ph oder /ph config eingegeben wird, öffne das Menü
-        self:OpenMenu()
+    elseif input == "matrix" then
+        local module = self:GetModule("ItemMatrix")
+        if module and module.Toggle then
+            module:Toggle()
+        else
+            self:Print("PHMatrix ist momentan nicht verfügbar.")
+        end
+
+    elseif input == "id" or input == "tooltip" then
+        if self.OpenTooltipIDSettings then
+            self:OpenTooltipIDSettings()
+        else
+            self:Print("Die Tooltip-ID-Verwaltung ist momentan nicht verfügbar.")
+        end
+
+    elseif input == "welcome" then
+        local module = self:GetModule("Welcome")
+        if module and module.Show then
+            module:Show()
+        else
+            self:Print("Der Willkommensbildschirm ist momentan nicht verfügbar.")
+        end
+
     else
-        self:Print("|cffffff00Befehle:|r")
-        self:Print("|cff66bbff/ph lock|r - Fixiert die Frames.")
-        self:Print("|cff66bbff/ph unlock|r - Macht Frames beweglich.")
-        self:Print("|cff66bbff/ph config|r - Öffnet die Einstellungen.")
+        self:Print("|cffffff00Offizielle Befehle:|r")
+        self:Print("|cff66bbff/ph|r oder |cff66bbff/ph menu|r - Hauptmenü öffnen.")
+        self:Print("|cff66bbff/ph config|r - Einstellungen öffnen.")
+        self:Print("|cff66bbff/ph matrix|r - PHMatrix öffnen.")
+        self:Print("|cff66bbff/ph id|r oder |cff66bbff/ph tooltip|r - Tooltip-ID-Verwaltung öffnen.")
+        self:Print("|cff66bbff/ph lock|r / |cff66bbff/ph unlock|r - Frames fixieren/lösen.")
+        self:Print("|cff66bbff/ph welcome|r - Willkommensbildschirm öffnen.")
     end
 end
 

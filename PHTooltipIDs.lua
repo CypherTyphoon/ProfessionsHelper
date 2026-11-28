@@ -2072,38 +2072,17 @@ end
 
 
 -- ============================================================================
--- Slash Command
+-- Öffentliche Methode für den zentralen /ph-Befehlsrouter
 -- ============================================================================
 
-SLASH_PROFESSIONSHELPERID1 =
-    "/phid"
-
-
-SlashCmdList.PROFESSIONSHELPERID =
-    function()
-
-        if InterfaceOptionsFrame_OpenToCategory then
-
-            InterfaceOptionsFrame_OpenToCategory(
-                panel
-            )
-
-
-            InterfaceOptionsFrame_OpenToCategory(
-                panel
-            )
-
-
-        elseif categoryId
-            and Settings
-            and Settings.OpenToCategory
-        then
-
-            Settings.OpenToCategory(
-                categoryId
-            )
-        end
+function ProfessionsHelper:OpenTooltipIDSettings()
+    if InterfaceOptionsFrame_OpenToCategory then
+        InterfaceOptionsFrame_OpenToCategory(panel)
+        InterfaceOptionsFrame_OpenToCategory(panel)
+    elseif categoryId and Settings and Settings.OpenToCategory then
+        Settings.OpenToCategory(categoryId)
     end
+end
 
 -- ============================================================================
 -- Player Location
@@ -2117,20 +2096,39 @@ local function PrintPlayerLocation()
         return
     end
 
-    while mapID do
-        local mapInfo = C_Map.GetMapInfo(mapID)
+    local position = C_Map.GetPlayerMapPosition(mapID, "player")
+    if position then
+        local x, y = position:GetXY()
+        print(
+            "|cff00ff00[ProfessionsHelper]|r Spielerposition:",
+            string.format("X: %.2f%% / Y: %.2f%%", x * 100, y * 100),
+            "Map-ID:", mapID
+        )
+    else
+        print(
+            "|cff00ff00[ProfessionsHelper]|r Spielerposition: Koordinaten nicht verfügbar",
+            "Map-ID:", mapID
+        )
+    end
 
+    local currentMapID = mapID
+    while currentMapID do
+        local mapInfo = C_Map.GetMapInfo(currentMapID)
         if not mapInfo then
             break
         end
 
         print(
             "|cff00ff00[ProfessionsHelper]|r",
-            mapInfo.name,
-            mapID
+            mapInfo.name or "Unbekannte Karte",
+            "Map-ID:",
+            currentMapID
         )
 
-        mapID = mapInfo.parentMapID
+        currentMapID = mapInfo.parentMapID
+        if currentMapID == 0 then
+            break
+        end
     end
 end
 

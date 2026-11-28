@@ -959,12 +959,6 @@ end
 function ItemMatrix:Init()
     self:CreateWindow()
 
-    ProfessionsHelper:RegisterChatCommand(
-        "phmatrix",
-        function()
-            ItemMatrix:Toggle()
-        end
-    )
 end
 
 

@@ -1,6 +1,10 @@
 local ADDON_NAME, _ = ...
 local PH = LibStub("AceAddon-3.0"):GetAddon(ADDON_NAME)
 
+local function T(text)
+    return (PH.LSettings and PH.LSettings(text)) or text
+end
+
 ------------------------------------------------------------
 -- AKTIVE DATENBANK ÜBER DIE SPIELERPOSITION ERMITTELN
 ------------------------------------------------------------
@@ -66,7 +70,7 @@ function PH:SetupOptions()
     --------------------------------------------------------
 
     local options = {
-        name = "Professions Helper",
+        name = T("Professions Helper"),
         type = "group",
         childGroups = "tree",
 
@@ -78,13 +82,13 @@ function PH:SetupOptions()
 
             general = {
                 type = "group",
-                name = "Allgemein",
+                name = T("Allgemein"),
                 order = 1,
 
                 args = {
 
                     lockFrames = {
-                        name = "Alle Frames fixieren",
+                        name = T("Alle Frames fixieren"),
                         type = "toggle",
                         order = 1,
 
@@ -98,20 +102,20 @@ function PH:SetupOptions()
                     },
 
                     requiredSkillFilter = {
-                        name = "Required-Skillfilter",
+                        name = T("Required-Skillfilter"),
                         type = "group",
                         inline = true,
                         order = 2,
                         args = {
                             description = {
-                                name = "Aktiviere den Required-Skillfilter unabhängig für jede Display-Kategorie. Ist er aktiv, werden Einträge mit required-Wert nur angezeigt, wenn der aktuelle Berufsskill den benötigten Wert erreicht. Einträge ohne gültigen required-Wert bleiben sichtbar.",
+                                name = T("Aktiviere den Required-Skillfilter unabhängig für jede Display-Kategorie. Ist er aktiv, werden Einträge mit required-Wert nur angezeigt, wenn der aktuelle Berufsskill den benötigten Wert erreicht. Einträge ohne gültigen required-Wert bleiben sichtbar."),
                                 type = "description",
                                 order = 1,
                                 width = "full",
                             },
                             filterCategory1 = {
-                                name = "Cat 1 – Balken",
-                                desc = "Required-Skillfilter für Ressourcen-Balken verwenden.",
+                                name = T("Cat 1 – Balken"),
+                                desc = T("Required-Skillfilter für Ressourcen-Balken verwenden."),
                                 type = "toggle",
                                 order = 2,
                                 get = function()
@@ -125,8 +129,8 @@ function PH:SetupOptions()
                                 end,
                             },
                             filterCategory2 = {
-                                name = "Cat 2 – Material-Icons",
-                                desc = "Required-Skillfilter für Material-Icons verwenden.",
+                                name = T("Cat 2 – Material-Icons"),
+                                desc = T("Required-Skillfilter für Material-Icons verwenden."),
                                 type = "toggle",
                                 order = 3,
                                 get = function()
@@ -140,8 +144,8 @@ function PH:SetupOptions()
                                 end,
                             },
                             filterCategory3 = {
-                                name = "Cat 3 – Berufs-Icons",
-                                desc = "Required-Skillfilter für Berufs-Icons verwenden.",
+                                name = T("Cat 3 – Berufs-Icons"),
+                                desc = T("Required-Skillfilter für Berufs-Icons verwenden."),
                                 type = "toggle",
                                 order = 4,
                                 get = function()
@@ -155,8 +159,8 @@ function PH:SetupOptions()
                                 end,
                             },
                             filterCategory4 = {
-                                name = "Cat 4 – Angel-Matrix",
-                                desc = "Required-Skillfilter für Angel-Matrix verwenden.",
+                                name = T("Cat 4 – Angel-Matrix"),
+                                desc = T("Required-Skillfilter für Angel-Matrix verwenden."),
                                 type = "toggle",
                                 order = 5,
                                 get = function()
@@ -174,20 +178,20 @@ function PH:SetupOptions()
 
                     -- Bestandszählung: globale Optionen für die Item-Zählung
                     itemCount = {
-                        name = "Bestandszählung",
+                        name = T("Bestandszählung"),
                         type = "group",
                         order = 3,
                         args = {
                             description = {
-                                name = "Lege fest, welche zusätzlichen Lagerorte und Gegenstandsarten bei der Bestandszählung berücksichtigt werden. Die Taschen des Charakters werden immer mitgezählt.",
+                                name = T("Lege fest, welche zusätzlichen Lagerorte und Gegenstandsarten bei der Bestandszählung berücksichtigt werden. Die Taschen des Charakters werden immer mitgezählt."),
                                 type = "description",
                                 order = 1,
                                 width = "full",
                             },
 
                             includeBank = {
-                                name = "Character Bank",
-                                desc = "Bestände in der persönlichen Bank berücksichtigen.",
+                                name = T("Character Bank"),
+                                desc = T("Bestände in der persönlichen Bank berücksichtigen."),
                                 type = "toggle",
                                 order = 2,
                                 get = function()
@@ -202,8 +206,8 @@ function PH:SetupOptions()
                             },
 
                             includeUses = {
-                                name = "Uses",
-                                desc = "Gegenstände mit begrenzter Anzahl von Anwendungen berücksichtigen.",
+                                name = T("Uses"),
+                                desc = T("Gegenstände mit begrenzter Anzahl von Anwendungen berücksichtigen."),
                                 type = "toggle",
                                 order = 3,
                                 get = function()
@@ -218,8 +222,8 @@ function PH:SetupOptions()
                             },
 
                             includeReagentBank = {
-                                name = "Reagent Bank",
-                                desc = "Bestände in der Reagenzienbank berücksichtigen.",
+                                name = T("Reagent Bank"),
+                                desc = T("Bestände in der Reagenzienbank berücksichtigen."),
                                 type = "toggle",
                                 order = 4,
                                 get = function()
@@ -234,8 +238,8 @@ function PH:SetupOptions()
                             },
 
                             includeAccountBank = {
-                                name = "Warband Bank",
-                                desc = "Bestände in der Kriegsmeutenbank berücksichtigen.",
+                                name = T("Warband Bank"),
+                                desc = T("Bestände in der Kriegsmeutenbank berücksichtigen."),
                                 type = "toggle",
                                 order = 5,
                                 get = function()
@@ -249,192 +253,192 @@ function PH:SetupOptions()
                                 end,
                             },
 
-                            displayHeader = { name = "Darstellung der Bestände", type = "header", order = 10 },
+                            displayHeader = { name = T("Darstellung der Bestände"), type = "header", order = 10 },
                             displayMode = {
-                                name = "Anzeige-Modus",
-                                desc = "Gesamt zeigt wie bisher eine Summe. Getrennt zeigt jeden Lagerort einzeln. Gruppiert addiert Lagerorte anhand ihrer Gruppenzuordnung.",
+                                name = T("Anzeige-Modus"),
+                                desc = T("Gesamt zeigt wie bisher eine Summe. Getrennt zeigt jeden Lagerort einzeln. Gruppiert addiert Lagerorte anhand ihrer Gruppenzuordnung."),
                                 type = "select", order = 11,
-                                values = { TOTAL = "Gesamt", SPLIT = "Getrennt", GROUPED = "Gruppiert" },
+                                values = { TOTAL = T("Gesamt"), SPLIT = T("Getrennt"), GROUPED = T("Gruppiert") },
                                 get = function() return (PH.db.profile.itemCountSettings or {}).displayMode or "TOTAL" end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.displayMode = value; PH:GetModule("Visuals"):Init() end,
                             },
-                            colorInfo = { name = "Kürzel: I = Inventar, B = Bank, R = Reagenzienbank, W = Kriegsmeutenbank, U = Uses. Farben gelten für die getrennte Anzeige.", type = "description", order = 12, width = "full" },
+                            colorInfo = { name = T("Kürzel: I = Inventar, B = Bank, R = Reagenzienbank, W = Kriegsmeutenbank, U = Uses. Farben gelten für die getrennte Anzeige."), type = "description", order = 12, width = "full" },
                             colorInventory = {
-                                name = "Farbe: Inventar", type = "color", order = 13, hasAlpha = false,
+                                name = T("Farbe: Inventar"), type = "color", order = 13, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {})["colorInventory"] or {r=0.35,g=1,b=0.35}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["colorInventory"] = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorBank = {
-                                name = "Farbe: Character Bank", type = "color", order = 14, hasAlpha = false,
+                                name = T("Farbe: Character Bank"), type = "color", order = 14, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {})["colorBank"] or {r=0.35,g=0.75,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["colorBank"] = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorReagentBank = {
-                                name = "Farbe: Reagent Bank", type = "color", order = 15, hasAlpha = false,
+                                name = T("Farbe: Reagent Bank"), type = "color", order = 15, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {})["colorReagentBank"] or {r=0.75,g=0.55,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["colorReagentBank"] = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorAccountBank = {
-                                name = "Farbe: Warband Bank", type = "color", order = 16, hasAlpha = false,
+                                name = T("Farbe: Warband Bank"), type = "color", order = 16, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {})["colorAccountBank"] or {r=1,g=0.75,b=0.25}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["colorAccountBank"] = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorUses = {
-                                name = "Farbe: Uses", type = "color", order = 17, hasAlpha = false,
+                                name = T("Farbe: Uses"), type = "color", order = 17, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {})["colorUses"] or {r=1,g=0.55,b=0.55}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["colorUses"] = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             countFontSizes = {
-                                name = "Schriftgröße je Kategorie", type = "group", order = 18, inline = true,
+                                name = T("Schriftgröße je Kategorie"), type = "group", order = 18, inline = true,
                                 args = {
-                                    cat1Header = { name = "Cat 1 – Ressourcen-Balken", type = "header", order = 1 },
+                                    cat1Header = { name = T("Cat 1 – Ressourcen-Balken"), type = "header", order = 1 },
                                     countFontSizeCat1 = {
-                                        name = "Schriftgröße Cat 1", type = "range", order = 2,
+                                        name = T("Schriftgröße Cat 1"), type = "range", order = 2,
                                         min = 6, max = 18, step = 1,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tonumber(s.countFontSizeCat1) or tonumber(s.countFontSize) or 10 end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat1 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     countFontSizeCat1Manual = {
-                                        name = "Wert direkt eingeben (6–18)", type = "input", order = 3,
+                                        name = T("Wert direkt eingeben (6–18)"), type = "input", order = 3,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tostring(tonumber(s.countFontSizeCat1) or tonumber(s.countFontSize) or 10) end,
                                         set = function(_, value) local n = tonumber(value); if not n then return end; n = math.max(6, math.min(18, math.floor(n + 0.5))); PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat1 = n; PH:GetModule("Visuals"):Init() end,
                                     },
-                                    cat2Header = { name = "Cat 2 – Material-Icons", type = "header", order = 4 },
+                                    cat2Header = { name = T("Cat 2 – Material-Icons"), type = "header", order = 4 },
                                     countFontSizeCat2 = {
-                                        name = "Schriftgröße Cat 2", type = "range", order = 5,
+                                        name = T("Schriftgröße Cat 2"), type = "range", order = 5,
                                         min = 6, max = 18, step = 1,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tonumber(s.countFontSizeCat2) or tonumber(s.countFontSize) or 12 end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat2 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     countFontSizeCat2Manual = {
-                                        name = "Wert direkt eingeben (6–18)", type = "input", order = 6,
+                                        name = T("Wert direkt eingeben (6–18)"), type = "input", order = 6,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tostring(tonumber(s.countFontSizeCat2) or tonumber(s.countFontSize) or 12) end,
                                         set = function(_, value) local n = tonumber(value); if not n then return end; n = math.max(6, math.min(18, math.floor(n + 0.5))); PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat2 = n; PH:GetModule("Visuals"):Init() end,
                                     },
-                                    cat3Header = { name = "Cat 3 – Berufe-Icons", type = "header", order = 7 },
+                                    cat3Header = { name = T("Cat 3 – Berufe-Icons"), type = "header", order = 7 },
                                     countFontSizeCat3 = {
-                                        name = "Schriftgröße Cat 3", type = "range", order = 8,
+                                        name = T("Schriftgröße Cat 3"), type = "range", order = 8,
                                         min = 6, max = 18, step = 1,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tonumber(s.countFontSizeCat3) or tonumber(s.countFontSize) or 10 end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat3 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     countFontSizeCat3Manual = {
-                                        name = "Wert direkt eingeben (6–18)", type = "input", order = 9,
+                                        name = T("Wert direkt eingeben (6–18)"), type = "input", order = 9,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tostring(tonumber(s.countFontSizeCat3) or tonumber(s.countFontSize) or 10) end,
                                         set = function(_, value) local n = tonumber(value); if not n then return end; n = math.max(6, math.min(18, math.floor(n + 0.5))); PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat3 = n; PH:GetModule("Visuals"):Init() end,
                                     },
-                                    cat4Header = { name = "Cat 4 – Angeln", type = "header", order = 10 },
+                                    cat4Header = { name = T("Cat 4 – Angeln"), type = "header", order = 10 },
                                     countFontSizeCat4 = {
-                                        name = "Schriftgröße Cat 4", type = "range", order = 11,
+                                        name = T("Schriftgröße Cat 4"), type = "range", order = 11,
                                         min = 6, max = 18, step = 1,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tonumber(s.countFontSizeCat4) or tonumber(s.countFontSize) or 12 end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat4 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     countFontSizeCat4Manual = {
-                                        name = "Wert direkt eingeben (6–18)", type = "input", order = 12,
+                                        name = T("Wert direkt eingeben (6–18)"), type = "input", order = 12,
                                         get = function() local s = PH.db.profile.itemCountSettings or {}; return tostring(tonumber(s.countFontSizeCat4) or tonumber(s.countFontSize) or 12) end,
                                         set = function(_, value) local n = tonumber(value); if not n then return end; n = math.max(6, math.min(18, math.floor(n + 0.5))); PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.countFontSizeCat4 = n; PH:GetModule("Visuals"):Init() end,
                                     },
                                 },
                             },
                             displayLineBreak = {
-                                name = "Bestandskomponenten untereinander anzeigen", type = "toggle", order = 19,
-                                desc = "Aktiviert Zeilenumbrüche zwischen Inventar, Bank und weiteren Bestandsorten.",
+                                name = T("Bestandskomponenten untereinander anzeigen"), type = "toggle", order = 19,
+                                desc = T("Aktiviert Zeilenumbrüche zwischen Inventar, Bank und weiteren Bestandsorten."),
                                 get = function() return (PH.db.profile.itemCountSettings or {}).displayLineBreak ~= false end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.displayLineBreak = value; PH:GetModule("Visuals"):Init() end,
                             },
                             itemQualities = {
-                                name = "Item-Qualitäten", type = "group", order = 20, inline = true,
+                                name = T("Item-Qualitäten"), type = "group", order = 20, inline = true,
                                 args = {
-                                    qualityInfo = { type = "description", order = 1, width = "full", name = "Qualitätsstufen werden je Item-ID getrennt angezeigt. Die Bestandsorte und deren Farben folgen weiterhin dem oben gewählten Anzeige-Modus." },
+                                    qualityInfo = { type = "description", order = 1, width = "full", name = T("Qualitätsstufen werden je Item-ID getrennt angezeigt. Die Bestandsorte und deren Farben folgen weiterhin dem oben gewählten Anzeige-Modus.") },
                                     qualityCat1 = {
-                                        name = "Cat 1 – Ressourcen-Balken", type = "toggle", order = 2,
+                                        name = T("Cat 1 – Ressourcen-Balken"), type = "toggle", order = 2,
                                         get = function() local v = (PH.db.profile.itemCountSettings or {}).qualityCat1; return v ~= false end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.qualityCat1 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     qualityCat2 = {
-                                        name = "Cat 2 – Material-Icons", type = "toggle", order = 3,
+                                        name = T("Cat 2 – Material-Icons"), type = "toggle", order = 3,
                                         get = function() return (PH.db.profile.itemCountSettings or {}).qualityCat2 == true end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.qualityCat2 = value; PH:GetModule("Visuals"):Init() end,
                                     },
                                     qualityCat3 = {
-                                        name = "Cat 3 – Berufs-Icons", type = "toggle", order = 4,
+                                        name = T("Cat 3 – Berufs-Icons"), type = "toggle", order = 4,
                                         get = function() return (PH.db.profile.itemCountSettings or {}).qualityCat3 == true end,
                                         set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.qualityCat3 = value; PH:GetModule("Visuals"):Init() end,
                                     },
-                                    qualityColorHeader = { type = "header", name = "Qualitätsfarben", order = 5 },
+                                    qualityColorHeader = { type = "header", name = T("Qualitätsfarben"), order = 5 },
                                     colorQuality1 = {
-                                        name = "Qualität 1 (Bronze)", type = "color", order = 6, hasAlpha = false,
+                                        name = T("Qualität 1 (Bronze)"), type = "color", order = 6, hasAlpha = false,
                                         get = function() local db = PH.db.profile.itemCountSettings or {}; local cat = (PH.db.profile.catSettings or {})[1] or {}; local c = db.colorQuality1 or cat.colorQ1 or {r=1,g=0.5,b=0}; return c.r,c.g,c.b end,
                                         set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorQuality1 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                                     },
                                     colorQuality2 = {
-                                        name = "Qualität 2 (Silber)", type = "color", order = 7, hasAlpha = false,
+                                        name = T("Qualität 2 (Silber)"), type = "color", order = 7, hasAlpha = false,
                                         get = function() local db = PH.db.profile.itemCountSettings or {}; local cat = (PH.db.profile.catSettings or {})[1] or {}; local c = db.colorQuality2 or cat.colorQ2 or {r=0.8,g=0.8,b=0.8}; return c.r,c.g,c.b end,
                                         set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorQuality2 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                                     },
                                     colorQuality3 = {
-                                        name = "Qualität 3 (Gold)", type = "color", order = 8, hasAlpha = false,
+                                        name = T("Qualität 3 (Gold)"), type = "color", order = 8, hasAlpha = false,
                                         get = function() local db = PH.db.profile.itemCountSettings or {}; local cat = (PH.db.profile.catSettings or {})[1] or {}; local c = db.colorQuality3 or cat.colorQ3 or {r=1,g=0.85,b=0}; return c.r,c.g,c.b end,
                                         set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorQuality3 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                                     },
                                 },
                             },
-                            groupingHeader = { name = "Gruppenzuordnung", type = "header", order = 30 },
-                            groupingInfo = { name = "Im Modus 'Gruppiert' werden Bestände derselben Gruppe addiert. Gruppe 1–5 kann pro Lagerort frei gewählt werden.", type = "description", order = 31, width = "full" },
+                            groupingHeader = { name = T("Gruppenzuordnung"), type = "header", order = 30 },
+                            groupingInfo = { name = T("Im Modus 'Gruppiert' werden Bestände derselben Gruppe addiert. Gruppe 1–5 kann pro Lagerort frei gewählt werden."), type = "description", order = 31, width = "full" },
                             groupinventory = {
-                                name = "Inventar → Gruppe", type = "select", order = 32,
-                                values = { [1] = "Gruppe 1", [2] = "Gruppe 2", [3] = "Gruppe 3", [4] = "Gruppe 4", [5] = "Gruppe 5" },
+                                name = T("Inventar → Gruppe"), type = "select", order = 32,
+                                values = { [1] = T("Gruppe 1"), [2] = T("Gruppe 2"), [3] = T("Gruppe 3"), [4] = T("Gruppe 4"), [5] = T("Gruppe 5") },
                                 get = function() return (PH.db.profile.itemCountSettings or {})["groupinventory"] or 1 end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["groupinventory"] = value; PH:GetModule("Visuals"):Init() end,
                             },
                             groupbank = {
-                                name = "Character Bank → Gruppe", type = "select", order = 33,
-                                values = { [1] = "Gruppe 1", [2] = "Gruppe 2", [3] = "Gruppe 3", [4] = "Gruppe 4", [5] = "Gruppe 5" },
+                                name = T("Character Bank → Gruppe"), type = "select", order = 33,
+                                values = { [1] = T("Gruppe 1"), [2] = T("Gruppe 2"), [3] = T("Gruppe 3"), [4] = T("Gruppe 4"), [5] = T("Gruppe 5") },
                                 get = function() return (PH.db.profile.itemCountSettings or {})["groupbank"] or 1 end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["groupbank"] = value; PH:GetModule("Visuals"):Init() end,
                             },
                             groupreagentBank = {
-                                name = "Reagent Bank → Gruppe", type = "select", order = 34,
-                                values = { [1] = "Gruppe 1", [2] = "Gruppe 2", [3] = "Gruppe 3", [4] = "Gruppe 4", [5] = "Gruppe 5" },
+                                name = T("Reagent Bank → Gruppe"), type = "select", order = 34,
+                                values = { [1] = T("Gruppe 1"), [2] = T("Gruppe 2"), [3] = T("Gruppe 3"), [4] = T("Gruppe 4"), [5] = T("Gruppe 5") },
                                 get = function() return (PH.db.profile.itemCountSettings or {})["groupreagentBank"] or 1 end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["groupreagentBank"] = value; PH:GetModule("Visuals"):Init() end,
                             },
                             groupaccountBank = {
-                                name = "Warband Bank → Gruppe", type = "select", order = 35,
-                                values = { [1] = "Gruppe 1", [2] = "Gruppe 2", [3] = "Gruppe 3", [4] = "Gruppe 4", [5] = "Gruppe 5" },
+                                name = T("Warband Bank → Gruppe"), type = "select", order = 35,
+                                values = { [1] = T("Gruppe 1"), [2] = T("Gruppe 2"), [3] = T("Gruppe 3"), [4] = T("Gruppe 4"), [5] = T("Gruppe 5") },
                                 get = function() return (PH.db.profile.itemCountSettings or {})["groupaccountBank"] or 1 end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["groupaccountBank"] = value; PH:GetModule("Visuals"):Init() end,
                             },
                             groupuses = {
-                                name = "Uses → Gruppe", type = "select", order = 36,
-                                values = { [1] = "Gruppe 1", [2] = "Gruppe 2", [3] = "Gruppe 3", [4] = "Gruppe 4", [5] = "Gruppe 5" },
+                                name = T("Uses → Gruppe"), type = "select", order = 36,
+                                values = { [1] = T("Gruppe 1"), [2] = T("Gruppe 2"), [3] = T("Gruppe 3"), [4] = T("Gruppe 4"), [5] = T("Gruppe 5") },
                                 get = function() return (PH.db.profile.itemCountSettings or {})["groupuses"] or 1 end,
                                 set = function(_, value) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings["groupuses"] = value; PH:GetModule("Visuals"):Init() end,
                             },
-                            groupColorsHeader = { name = "Gruppenfarben", type = "header", order = 38 },
+                            groupColorsHeader = { name = T("Gruppenfarben"), type = "header", order = 38 },
                             colorGroup1 = {
-                                name = "Farbe: Gruppe 1", type = "color", order = 39, hasAlpha = false,
+                                name = T("Farbe: Gruppe 1"), type = "color", order = 39, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {}).colorGroup1 or {r=1,g=1,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorGroup1 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorGroup2 = {
-                                name = "Farbe: Gruppe 2", type = "color", order = 40, hasAlpha = false,
+                                name = T("Farbe: Gruppe 2"), type = "color", order = 40, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {}).colorGroup2 or {r=1,g=1,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorGroup2 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorGroup3 = {
-                                name = "Farbe: Gruppe 3", type = "color", order = 41, hasAlpha = false,
+                                name = T("Farbe: Gruppe 3"), type = "color", order = 41, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {}).colorGroup3 or {r=1,g=1,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorGroup3 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorGroup4 = {
-                                name = "Farbe: Gruppe 4", type = "color", order = 42, hasAlpha = false,
+                                name = T("Farbe: Gruppe 4"), type = "color", order = 42, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {}).colorGroup4 or {r=1,g=1,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorGroup4 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
                             colorGroup5 = {
-                                name = "Farbe: Gruppe 5", type = "color", order = 43, hasAlpha = false,
+                                name = T("Farbe: Gruppe 5"), type = "color", order = 43, hasAlpha = false,
                                 get = function() local c = (PH.db.profile.itemCountSettings or {}).colorGroup5 or {r=1,g=1,b=1}; return c.r,c.g,c.b end,
                                 set = function(_, r, g, b) PH.db.profile.itemCountSettings = PH.db.profile.itemCountSettings or {}; PH.db.profile.itemCountSettings.colorGroup5 = {r=r,g=g,b=b}; PH:GetModule("Visuals"):Init() end,
                             },
@@ -450,33 +454,33 @@ function PH:SetupOptions()
             ------------------------------------------------
             layering = {
                 type = "group",
-                name = "Layering",
+                name = T("Layering"),
                 order = 2,
                 args = {
-                    info = { type = "description", name = "Layer gruppieren Items nach ihrem vorhandenen required-Wert. Gruppen mit fehlenden oder ungültigen Werten bleiben in der bisherigen Darstellung.", order = 1, width = "full" },
-                    rangeMode = { type = "select", name = "Bereiche", order = 4, width = "full",
-                        values = { STANDARD = "Standard", CUSTOM = "Benutzerdefiniert" },
+                    info = { type = "description", name = T("Layer gruppieren Items nach ihrem vorhandenen required-Wert. Gruppen mit fehlenden oder ungültigen Werten bleiben in der bisherigen Darstellung."), order = 1, width = "full" },
+                    rangeMode = { type = "select", name = T("Bereiche"), order = 4, width = "full",
+                        values = { STANDARD = T("Standard"), CUSTOM = T("Benutzerdefiniert") },
                         get = function() return PH.db.profile.layeringSettings.rangeMode or "STANDARD" end,
                         set = function(_, value) PH.db.profile.layeringSettings.rangeMode = value; PH:GetModule("Visuals"):Init() end },
                     categorySelection = {
-                        type = "group", name = "Layering für Kategorien", order = 5,
+                        type = "group", name = T("Layering für Kategorien"), order = 5,
                         inline = true,
                         args = {
-                            category1 = { type = "toggle", name = "Cat 1 – Balken", order = 1, width = "full",
+                            category1 = { type = "toggle", name = T("Cat 1 – Balken"), order = 1, width = "full",
                                 get = function() return PH.db.profile.layeringSettings.enabledCategories[1] end,
                                 set = function(_, value) PH.db.profile.layeringSettings.enabledCategories[1] = value; PH:GetModule("Visuals"):Init() end },
-                            category2 = { type = "toggle", name = "Cat 2 – Material-Icons", order = 2, width = "full",
+                            category2 = { type = "toggle", name = T("Cat 2 – Material-Icons"), order = 2, width = "full",
                                 get = function() return PH.db.profile.layeringSettings.enabledCategories[2] end,
                                 set = function(_, value) PH.db.profile.layeringSettings.enabledCategories[2] = value; PH:GetModule("Visuals"):Init() end },
-                            category3 = { type = "toggle", name = "Cat 3 – Berufs-Icons", order = 3, width = "full",
+                            category3 = { type = "toggle", name = T("Cat 3 – Berufs-Icons"), order = 3, width = "full",
                                 get = function() return PH.db.profile.layeringSettings.enabledCategories[3] ~= false end,
                                 set = function(_, value) PH.db.profile.layeringSettings.enabledCategories[3] = value; PH:GetModule("Visuals"):Init() end },
-                            category4 = { type = "toggle", name = "Cat 4 – Angeln", order = 4, width = "full",
+                            category4 = { type = "toggle", name = T("Cat 4 – Angeln"), order = 4, width = "full",
                                 get = function() return PH.db.profile.layeringSettings.enabledCategories[4] end,
                                 set = function(_, value) PH.db.profile.layeringSettings.enabledCategories[4] = value; PH:GetModule("Visuals"):Init() end },
                         },
                     },
-                    customHeader = { type = "header", name = "Benutzerdefinierte Bereiche", order = 11 },
+                    customHeader = { type = "header", name = T("Benutzerdefinierte Bereiche"), order = 11 },
                 },
             },
 
@@ -486,19 +490,19 @@ function PH:SetupOptions()
 
             barDesign = {
                 type = "group",
-                name = "Ressourcen-Balken",
+                name = T("Ressourcen-Balken"),
                 order = 3,
 
                 args = {
 
                     headerLook = {
-                        name = "Optik der Fortschrittsbalken",
+                        name = T("Optik der Fortschrittsbalken"),
                         type = "header",
                         order = 1
                     },
 
                     barTexture = {
-                        name = "Balken-Textur",
+                        name = T("Balken-Textur"),
                         type = "select",
                         order = 2,
                         dialogControl = "LSM30_Statusbar",
@@ -516,7 +520,7 @@ function PH:SetupOptions()
                     },
 
                     font = {
-                        name = "Schriftart (Balken)",
+                        name = T("Schriftart (Balken)"),
                         type = "select",
                         order = 3,
                         dialogControl = "LSM30_Font",
@@ -534,7 +538,7 @@ function PH:SetupOptions()
                     },
 
                     textColor = {
-                        name = "Textfarbe (Name)",
+                        name = T("Textfarbe (Name)"),
                         type = "color",
                         order = 10,
                         hasAlpha = false,
@@ -558,7 +562,7 @@ function PH:SetupOptions()
                     },
 
                     valueColor = {
-                        name = "Textfarbe (Gesamtwert)",
+                        name = T("Textfarbe (Gesamtwert)"),
                         type = "color",
                         order = 11,
                         hasAlpha = false,
@@ -585,8 +589,8 @@ function PH:SetupOptions()
 
 
                     defaultBarColor = {
-                        name = "Standard Balkenfarbe",
-                        desc = "Wird genutzt, wenn das Item keine eigene Farbe definiert hat.",
+                        name = T("Standard Balkenfarbe"),
+                        desc = T("Wird genutzt, wenn das Item keine eigene Farbe definiert hat."),
                         type = "color",
                         order = 4,
                         hasAlpha = false,
@@ -618,7 +622,7 @@ function PH:SetupOptions()
             ------------------------------------------------
 
             matFilters = {
-                name = "Material-Icons",
+                name = T("Material-Icons"),
                 type = "group",
                 order = 4,
                 childGroups = "tree",
@@ -626,7 +630,7 @@ function PH:SetupOptions()
                 args = {
 
                     font = {
-                        name = "Schriftart (Icons)",
+                        name = T("Schriftart (Icons)"),
                         type = "select",
                         order = 1,
                         dialogControl = "LSM30_Font",
@@ -652,7 +656,7 @@ function PH:SetupOptions()
             ------------------------------------------------
 
             profIcons = {
-                name = "Berufs-Icons",
+                name = T("Berufs-Icons"),
                 type = "group",
                 order = 5,
                 childGroups = "tree",
@@ -660,7 +664,7 @@ function PH:SetupOptions()
                 args = {
 
                     font = {
-                        name = "Schriftart (Berufe)",
+                        name = T("Schriftart (Berufe)"),
                         type = "select",
                         order = 1,
                         dialogControl = "LSM30_Font",
@@ -686,7 +690,7 @@ function PH:SetupOptions()
             ------------------------------------------------
 
             fishingMenu = {
-                name = "Angel-Matrix",
+                name = T("Angel-Matrix"),
                 type = "group",
                 order = 6,
                 childGroups = "tree",
@@ -694,7 +698,7 @@ function PH:SetupOptions()
                 args = {
 
                     font = {
-                        name = "Schriftart (Angeln)",
+                        name = T("Schriftart (Angeln)"),
                         type = "select",
                         order = 1,
                         dialogControl = "LSM30_Font",
@@ -720,7 +724,7 @@ function PH:SetupOptions()
             ------------------------------------------------
 
             skillsMenu = {
-                name = "Berufs-Skills",
+                name = T("Berufs-Skills"),
                 type = "group",
                 order = 7,
                 childGroups = "tree",
@@ -728,7 +732,7 @@ function PH:SetupOptions()
                 args = {
 
                     font = {
-                        name = "Schriftart (Skills)",
+                        name = T("Schriftart (Skills)"),
                         type = "select",
                         order = 1,
                         dialogControl = "LSM30_Font",
@@ -758,7 +762,7 @@ function PH:SetupOptions()
         local rangeIndex = index
         local rowOrder = 10 + rangeIndex
         layeringArgs["rangeMin" .. rangeIndex] = {
-            type = "input", name = "Layer " .. rangeIndex .. " – Minimum", order = rowOrder,
+            type = "input", name = T("Layer ") .. rangeIndex .. " – Minimum", order = rowOrder,
             disabled = function() return PH.db.profile.layeringSettings.rangeMode ~= "CUSTOM" end,
             get = function() return tostring(PH.db.profile.layeringSettings.customRanges[rangeIndex].min) end,
             set = function(_, value)
@@ -779,7 +783,7 @@ function PH:SetupOptions()
             end,
         }
         layeringArgs["rangeMax" .. rangeIndex] = {
-            type = "input", name = "Maximum", order = rowOrder + 0.1,
+            type = "input", name = T("Maximum"), order = rowOrder + 0.1,
             disabled = function() return PH.db.profile.layeringSettings.rangeMode ~= "CUSTOM" end,
             get = function() return tostring(PH.db.profile.layeringSettings.customRanges[rangeIndex].max) end,
             set = function(_, value)
@@ -801,7 +805,7 @@ function PH:SetupOptions()
         }
     end
     layeringArgs.addRange = {
-        type = "execute", name = "Layer hinzufügen", order = 1000,
+        type = "execute", name = T("Layer hinzufügen"), order = 1000,
         disabled = function() return PH.db.profile.layeringSettings.rangeMode ~= "CUSTOM" end,
         func = function()
             local ranges = PH.db.profile.layeringSettings.customRanges
@@ -813,7 +817,7 @@ function PH:SetupOptions()
         end,
     }
     layeringArgs.removeRange = {
-        type = "execute", name = "Letzten Layer entfernen", order = 1001,
+        type = "execute", name = T("Letzten Layer entfernen"), order = 1001,
         disabled = function() return PH.db.profile.layeringSettings.rangeMode ~= "CUSTOM" or #PH.db.profile.layeringSettings.customRanges <= 1 end,
         func = function()
             table.remove(PH.db.profile.layeringSettings.customRanges)
@@ -944,7 +948,7 @@ function PH:SetupOptions()
 
                     enabled = {
 
-                        name = "Anzeigen",
+                        name = T("Anzeigen"),
                         type = "toggle",
                         order = 1,
 
@@ -976,7 +980,7 @@ function PH:SetupOptions()
                     ------------------------------------------------
 
                     modeHeader = {
-                        name = "Auto-Hide (Instanz)",
+                        name = T("Auto-Hide (Instanz)"),
                         type = "header",
                         order = 1.1,
                     },
@@ -984,8 +988,8 @@ function PH:SetupOptions()
 
                     hideInDungeon = {
 
-                        name = "Dungeons",
-                        desc = "In Instanzen ausblenden",
+                        name = T("Dungeons"),
+                        desc = T("In Instanzen ausblenden"),
                         type = "toggle",
                         width = 0.6,
                         order = 1.2,
@@ -1012,8 +1016,8 @@ function PH:SetupOptions()
 
                     hideInRaid = {
 
-                        name = "Raids",
-                        desc = "In Schlachtzügen ausblenden",
+                        name = T("Raids"),
+                        desc = T("In Schlachtzügen ausblenden"),
                         type = "toggle",
                         width = 0.6,
                         order = 1.3,
@@ -1040,8 +1044,8 @@ function PH:SetupOptions()
 
                     hideInDelve = {
 
-                        name = "Delves",
-                        desc = "In Tiefen (Delves) ausblenden",
+                        name = T("Delves"),
+                        desc = T("In Tiefen (Delves) ausblenden"),
                         type = "toggle",
                         width = 0.6,
                         order = 1.4,
@@ -1072,13 +1076,13 @@ function PH:SetupOptions()
 
                     barGrowth = (catID == 1) and {
 
-                        name = "Wuchsrichtung",
+                        name = T("Wuchsrichtung"),
                         type = "select",
                         order = 2,
 
                         values = {
-                            ["BOTTOM_TOP"] = "Nach oben",
-                            ["TOP_BOTTOM"] = "Nach unten"
+                            ["BOTTOM_TOP"] = T("Nach oben"),
+                            ["TOP_BOTTOM"] = T("Nach unten")
                         },
 
                         set = function(_, val)
@@ -1109,17 +1113,17 @@ function PH:SetupOptions()
 
                     sortMode = {
 
-                        name = "Sortierung",
+                        name = T("Sortierung"),
                         type = "select",
                         order = 3,
 
                         values = {
-                            ["ID_ASC"] = "ID aufsteigend",
-                            ["ID_DESC"] = "ID absteigend",
-                            ["COUNT_DESC"] = "Menge (Viel)",
-                            ["COUNT_ASC"] = "Menge (Wenig)",
-                            ["NAME_ASC"] = "Alphabetisch",
-                            ["CUSTOM"] = "Eigene Prio"
+                            ["ID_ASC"] = T("ID aufsteigend"),
+                            ["ID_DESC"] = T("ID absteigend"),
+                            ["COUNT_DESC"] = T("Menge (Viel)"),
+                            ["COUNT_ASC"] = T("Menge (Wenig)"),
+                            ["NAME_ASC"] = T("Alphabetisch"),
+                            ["CUSTOM"] = T("Eigene Prio")
                         },
 
                         set = function(_, val)
@@ -1153,7 +1157,7 @@ function PH:SetupOptions()
                     ------------------------------------------------
 
                     headerPos = {
-                        name = "Position",
+                        name = T("Position"),
                         type = "header",
                         order = 10
                     },
@@ -1161,7 +1165,7 @@ function PH:SetupOptions()
 
                     posX = {
 
-                        name = "X",
+                        name = T("X"),
                         type = "range",
                         order = 11,
 
@@ -1192,7 +1196,7 @@ function PH:SetupOptions()
 
                     posY = {
 
-                        name = "Y",
+                        name = T("Y"),
                         type = "range",
                         order = 12,
 
@@ -1227,10 +1231,9 @@ function PH:SetupOptions()
 
                     maxColumns = (catID == 2 or catID == 3 or catID == 4) and {
 
-                        name = "Symbole pro Zeile",
+                        name = T("Symbole pro Zeile"),
 
-                        desc =
-                            "Wie viele Icons nebeneinander angezeigt werden, bevor eine neue Zeile beginnt.",
+                        desc = T("Wie viele Icons nebeneinander angezeigt werden, bevor eine neue Zeile beginnt."),
 
                         type = "range",
                         order = 13,
@@ -1266,7 +1269,7 @@ function PH:SetupOptions()
                     ------------------------------------------------
 
                     headerFilter = {
-                        name = "Einzel-Filter & Customizing",
+                        name = T("Einzel-Filter & Customizing"),
                         type = "header",
                         order = 20
                     },
@@ -1274,7 +1277,7 @@ function PH:SetupOptions()
 
                     items = {
 
-                        name = "Items verwalten",
+                        name = T("Items verwalten"),
                         type = "group",
                         inline = true,
                         order = 21,
@@ -1310,7 +1313,7 @@ function PH:SetupOptions()
 
                     targetMenu.args[settingKey].args.items.args[expKey] = {
 
-                        name = "|cff00ff00" .. itemExp .. "|r",
+                        name = T("|cff00ff00") .. itemExp .. "|r",
 
                         type = "group",
                         inline = true,
@@ -1432,7 +1435,7 @@ function PH:SetupOptions()
 
                         prio = {
 
-                            name = "Prio",
+                            name = T("Prio"),
 
                             type = "input",
                             order = 3,
