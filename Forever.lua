@@ -730,7 +730,11 @@ ProfessionsHelperData["Forever"].FirstAidOthers = {
     PotentAntiVenom = { IDs = { 255715 }, sources = { "Crafted" }, gatheringProf = "FirstAid", displayCategory = 3, required = 215 },
     PowerfulAntiVenom = { IDs = { 19440 }, sources = { "Crafted" }, gatheringProf = "FirstAid", displayCategory = 3, required = 300 },
 }
-
+ProfessionsHelperData["Forever"].FirstAidCampfire = {
+    FirstAidKit = { IDs = { 279968 }, sources = { "Crafted" }, gatheringProf = "FirstAid", displayCategory = 3, required = 20 },
+    ToxinStudy = { IDs = { 279940 }, sources = { "Crafted" }, gatheringProf = "FirstAid", displayCategory = 3, required = 140 },
+    PlagueDoctorsLaboratory = { IDs = { 279951 }, sources = { "Crafted" }, gatheringProf = "FirstAid", displayCategory = 3, required = 300 },
+}
 
 ProfessionsHelperData["Forever"].Cooking = {
     BasicCampfireTier1 = { IDs = { 279981 }, sources = { "Crafted" }, gatheringProf = "Cooking", displayCategory = 3, required = 20 },
@@ -740,6 +744,11 @@ ProfessionsHelperData["Forever"].Cooking = {
     IronOvenTier4 = { IDs = { 279982 }, sources = { "Crafted" }, gatheringProf = "Cooking", displayCategory = 3, required = 300 },
 }
 
+ProfessionsHelperData["Forever"].FishingCampfire = {
+    FishBowl = { IDs = { 279967 }, sources = { "Crafted" }, gatheringProf = "Fishing", displayCategory = 3, required = 20 },
+    FishingRack = { IDs = { 279965 }, sources = { "Crafted" }, gatheringProf = "Fishing", displayCategory = 3, required = 140 },
+    FishingHut = { IDs = { 279966 }, sources = { "Crafted" }, gatheringProf = "Fishing", displayCategory = 3, required = 300 },
+}
 
 ProfessionsHelperData["Forever"].AllProf = {}
 
@@ -3262,6 +3271,27 @@ do
         { ids = { 19441 }, amount = 1 },
     }
 
+        -- Campfire
+    local recipe_FirstAidKit = {
+        yield = 1,
+        { ids = { 1251 }, amount = 3 },
+        { ids = { 159 }, amount = 1 },
+    }
+
+    local recipe_ToxinStudy = {
+        yield = 1,
+        { ids = { 6452 }, amount = 1 },
+        { ids = { 8544 }, amount = 2 },
+        { ids = { 4470 }, amount = 2 },
+    }
+
+    local recipe_PlagueDoctorsLaboratory = {
+        yield = 1,
+        { ids = { 4470 }, amount = 2 },
+        { ids = { 6453 }, amount = 2 },
+        { ids = { 14530 }, amount = 5 },
+    }
+
     ProfessionsHelperData['Forever'].RecipeDB = ProfessionsHelperData['Forever'].RecipeDB or {}
     ProfessionsHelperData['Forever'].RecipeDB['FirstAid'] = {
         [1251] = recipe_LinenBandage,
@@ -3292,6 +3322,9 @@ do
         [6453] = recipe_StrongAntiVenom,
         [255715] = recipe_PotentAntiVenom,
         [19440] = recipe_PowerfulAntiVenom,
+        [279968] = recipe_FirstAidKit,
+        [279940] = recipe_ToxinStudy,
+        [279951] = recipe_PlagueDoctorsLaboratory,
     }
 end
     -- ========================================
@@ -3314,4 +3347,37 @@ ProfessionsHelperData['Forever'].RecipeDB['Cooking'] = {
     [279981] = recipe_BasicCampfireTier1,
     [279982] = recipe_IronOvenTier4,
 }
+end
+    -- ========================================
+    -- Fishing
+    -- ========================================
+do
+    -- Campfire
+    local recipe_FishBowl = {
+        yield = 1,
+        { ids = { 6291 }, amount = 1 },
+        { ids = { 3371 }, amount = 1 },
+    }
+
+    local recipe_FishingRack = {
+        yield = 1,
+        { ids = { 4470 }, amount = 2 },
+        { ids = { 8925 }, amount = 1 },
+        { ids = { 8365 }, amount = 2 },
+    }
+
+    local recipe_FishingHut = {
+        yield = 1,
+        { ids = { 4470 }, amount = 5 },
+        { ids = { 14048 }, amount = 2 },
+        { ids = { 373295 }, amount = 1 },
+    }
+
+    ProfessionsHelperData['Forever'].RecipeDB = ProfessionsHelperData['Forever'].RecipeDB or {}
+    ProfessionsHelperData['Forever'].RecipeDB['Fishing'] = {
+        -- Campfire
+        [279967] = recipe_FishBowl,
+        [279965] = recipe_FishingRack,
+        [279966] = recipe_FishingHut,
+    }
 end    
